@@ -1,0 +1,281 @@
+{% set theme_toggle_icons %}
+<svg class="light-icon theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <circle cx="12" cy="12" r="6" fill="currentColor"></circle>
+  <path
+    d="m5.6 5.6-2.1-2.1m15 2.1 2.1-2.1m-15 15-2.1 2.1m15-2.1 2.1 2.1M12 4V2.8m0 17.2v1.2M4 12H2.8m17.2 0h1.2"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  ></path>
+</svg>
+<svg
+  class="dark-icon theme-icon"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+</svg>
+{% endset %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    {% block head_extra %}{% endblock head_extra %}
+    {% block canonical %}<link rel="canonical" href="{{ current_url | default(value=config.base_url) }}" />{% endblock canonical %}
+    <link rel="icon" type="image/png" sizes="128x128" href="{{ get_url(path='img/favicon.png', cachebust=true) }}" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{{ get_url(path='img/favicon.svg', cachebust=true) }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='img/apple-touch-icon.png', cachebust=true) }}" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <style>
+      @font-face {
+        font-family: "Public Sans";
+        src: url("{{ get_url(path='fonts/public-sans.woff2', cachebust=true) | safe }}") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Public Sans";
+        src: url("{{ get_url(path='fonts/public-sans-italic.woff2', cachebust=true) | safe }}") format("woff2");
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("{{ get_url(path='fonts/jetbrains-mono.woff2', cachebust=true) | safe }}") format("woff2");
+        font-style: normal;
+        font-weight: 100 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EB Garamond";
+        src: url("{{ get_url(path='fonts/eb-garamond.woff2', cachebust=true) | safe }}") format("woff2");
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+      }
+    </style>
+    <script>
+      // iOS viewport jank fix
+      (function () {
+        var isIOS =
+          /iP(hone|ad|od)/.test(navigator.platform) ||
+          (/Macintosh/.test(navigator.userAgent) && "ontouchend" in document);
+        if (!isIOS) return;
+
+        var update = function () {
+          var h = window.innerHeight;
+          if (h) {
+            document.documentElement.style.setProperty("--vh-full", h + "px");
+          }
+        };
+        update();
+
+        window.addEventListener("orientationchange", function () {
+          setTimeout(update, 100);
+        });
+      })();
+    </script>
+    {% set meta_description = page?.description | default(value=config.extra.site_description) %}
+    <meta name="description" content="{% block og_description %}{{ meta_description }}{% endblock og_description %}" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}" />
+    <meta
+      property="og:title"
+      content="{% block og_title %}{% if page?.title %}{{ page.title }} | {{ config.title }}{% else %}{{ config.title }}{% endif %}{% endblock og_title %}"
+    />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta property="og:image" content="{{ get_url(path='/img/logo.png') }}" />
+    <meta property="og:image:width" content="560" />
+    <meta property="og:image:height" content="900" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="{% block twitter_title %}{% if page?.title %}{{ page.title }} | {{ config.title }}{% else %}{{ config.title }}{% endif %}{% endblock twitter_title %}"
+    />
+    <meta name="twitter:description" content="{{ meta_description }}" />
+    <meta name="twitter:image" content="{{ get_url(path='/img/logo.png') }}" />
+
+    <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) | safe }}" />
+    <link
+      rel="stylesheet"
+      href="{{ get_url(path='giallo-light.css', cachebust=true) | safe }}"
+      id="syntax-light"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ get_url(path='giallo-dark.css', cachebust=true) | safe }}"
+      id="syntax-dark"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <script src="{{ get_url(path='js/theme.js', cachebust=true) | safe }}"></script>
+    {% set dsl_catalog = load_data(path="data/dsl.yml") %}
+    <script id="dsl-anchors" type="application/json">
+      [{% set_global first = true %}{% for letter, entries in dsl_catalog.letters %}{% for entry in entries %}{% if not first %},{% endif %}[{{ entry.name | json_encode() | safe }},{{ entry.anchor | json_encode() | safe }}]{% set_global first = false %}{% endfor %}{% endfor %}]
+    </script>
+    <script src="/elasticlunr.min.js" defer></script>
+    <script src="/search_index.en.js" defer></script>
+    <script src="{{ get_url(path='js/search.js', cachebust=true) | safe }}" defer></script>
+    <script src="{{ get_url(path='js/copy.js', cachebust=true) | safe }}" defer></script>
+    <script src="{{ get_url(path='js/tabs.js', cachebust=true) | safe }}" defer></script>
+    <script src="{{ get_url(path='js/menu.js', cachebust=true) | safe }}" defer></script>
+    <script src="{{ get_url(path='js/focus.js', cachebust=true) | safe }}" defer></script>
+    <script
+      src="https://instant.page/5.2.0"
+      type="module"
+      integrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aqZJ0z"
+    ></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="ios-chrome-scrim" aria-hidden="true"></div>
+    <header>
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="menu-icon"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg
+          class="close-icon"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="/" class="logo-link">
+        {{<logo id_prefix="header-logo" />}}
+      </a>
+
+      <nav aria-label="Primary">
+        <div class="search-container">
+          <input
+            id="search-input"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="search-results"
+            placeholder="Search…"
+            aria-label="Search documentation"
+          />
+          <div id="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+        {% for menu in config.extra.extra_menu %}
+        {% set is_menu_active = page?.path == menu.link %}
+        <a
+          class="nav-item{% if is_menu_active %} active{% endif %}"
+          href="{{ menu.link | safe }}"
+          {% if is_menu_active %}aria-current="page"{% endif %}
+        >{{ menu.title }}</a>
+        {% endfor %}
+        <button type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+          {{ theme_toggle_icons | safe }}
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle mobile-theme-toggle"
+        aria-label="Toggle theme"
+        title="Toggle dark/light mode"
+      >
+        {{ theme_toggle_icons | safe }}
+      </button>
+    </header>
+
+    <div class="mobile-menu-overlay" aria-hidden="true"></div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Documentation" aria-hidden="true">
+      <div class="mobile-menu-content">
+        {% if config.extra.extra_menu | length > 0 %}
+        <div class="mobile-menu-section">
+          {% for menu in config.extra.extra_menu %}
+          {% set is_menu_active = page?.path == menu.link %}
+          <a
+            class="mobile-nav-item{% if is_menu_active %} active{% endif %}"
+            href="{{ menu.link | safe }}"
+            {% if is_menu_active %}aria-current="page"{% endif %}
+          >{{ menu.title }}</a>
+          {% endfor %}
+        </div>
+        <div class="mobile-menu-divider"></div>
+        {% endif %}
+        <div class="mobile-menu-section mobile-menu-toc">
+          {% set docs_section = get_section(path="_index.md") %} {% if page %} {{<nav.tree docs_section={docs_section} nav_groups={config.extra.nav_groups} current_page={page} />}} {% else %} {{<nav.tree docs_section={docs_section} nav_groups={config.extra.nav_groups} />}} {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    {% block hero %}{% endblock hero %}
+
+    <main id="main-content">
+      {% block toc %} {% set docs_section = get_section(path="_index.md") %} {{<nav.toc docs_section={docs_section} nav_groups={config.extra.nav_groups} />}} {% endblock toc %}
+
+      {% set resolved_content_id %}{% block content_id %}{% endblock content_id %}{% endset %}
+      <div
+        class="content {% block content_class %}{% endblock content_class %}"
+        {% if resolved_content_id | trim %}id="{{ resolved_content_id | trim }}"{% endif %}
+      >
+        {% block content %} {{ section.content | safe }} {% endblock content %}
+      </div>
+    </main>
+
+    <footer>
+      <small>An Alef project</small>
+      <div class="footer-social">
+        <a href="https://github.com/roktas/onyx" aria-label="GitHub" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.399 1.02 0 2.047.133 3.006.4 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+            />
+          </svg>
+        </a>
+      </div>
+    </footer>
+    <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

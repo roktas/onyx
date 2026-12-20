@@ -1,0 +1,14 @@
+base_url = "https://onyx.alef.tr/"
+title = "Onyx"
+compile_sass = true
+build_search_index = true
+[markdown]
+insert_anchor_links = "heading"
+[markdown.highlighting]
+style = "class"
+light_theme = "github-light"
+dark_theme = "github-dark"
+[extra]
+site_description = "Ruby toolkit for creating, converting, and exporting SVG drawings."
+nav_groups = ["Start", "Guides", "Reference"]
+extra_menu = [{ title = "API", link = "/api/" }]

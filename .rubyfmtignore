@@ -1,0 +1,3 @@
+# Keep Onyx DSL scripts hand-formatted for now.
+*.orb
+**/*.orb

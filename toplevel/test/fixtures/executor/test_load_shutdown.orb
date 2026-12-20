@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+require "onyx/toplevel"
+
+# rubocop:disable-next Style/MixinUsage
+include Onyx
+
+SVG do
+  rect width: 3, height: 5
+end

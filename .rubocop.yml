@@ -1,0 +1,97 @@
+inherit_from: .rubocop_todo.yml
+inherit_gem:
+  rubocop-rubyfmt:
+    - config/full.yml
+inherit_mode:
+  merge:
+    - Include
+    - Exclude
+
+plugins:
+  - "rubocop-rubyfmt"
+  - "onyx-appendix"
+  - "rubocop-md"
+  - "rubocop-packaging"
+  - "rubocop-rake"
+
+Metrics/AbcSize:
+  Exclude:
+    - "**/test/**/*.rb"
+    - "**/*.orb"
+Metrics/BlockLength:
+  Exclude:
+    - "**/test/**/*.rb"
+    - "**/*.gemspec"
+    - "**/*.orb"
+Metrics/ClassLength:
+  Exclude:
+    - "**/test/**/*.rb"
+    - "**/*.orb"
+Metrics/MethodLength:
+  Exclude:
+    - "**/test/**/*.rb"
+    - "**/*.orb"
+
+# Hyphenated gem entrypoint cannot use a snake_case filename.
+Naming/FileName:
+  Exclude:
+    - "appendix/lib/onyx-appendix.rb"
+Naming/MethodName:
+  Enabled: false
+Naming/MethodParameterName:
+  Enabled: false
+Naming/BlockForwarding:
+  Enabled: false
+
+Rake:
+  Include:
+    - "**/Rakefile"
+    - "**/*.rake"
+
+Style/ClassMethodsDefinitions:
+  EnforcedStyle: def_self
+  Enabled: true
+Style/ArgumentsForwarding:
+  Enabled: false
+# YARD coverage is enforced by `rake doc:check`; RuboCop's class/module-only documentation check is redundant here.
+Style/Documentation:
+  Enabled: false
+Style/EmptyClassDefinition:
+  Enabled: false
+Style/IfUnlessModifier:
+  Enabled: false
+Style/LambdaCall:
+  Enabled: false
+Style/MethodCallWithoutArgsParentheses:
+  Enabled: false
+Style/ModuleFunction:
+  Enabled: false
+Style/OptionalBooleanParameter:
+  Enabled: false
+Style/ParallelAssignment:
+  Enabled: false
+# rubocop-md combines the independent alternatives in this reference.
+Style/CombinableLoops:
+  Exclude:
+    - "appendix/agents/skills/onyx/references/drawing.md"
+
+# Root build and release collaborators must remain in the Rakefile; top-level source directories are component gems.
+Style/OneClassPerFile:
+  Exclude:
+    - "Rakefile"
+
+AllCops:
+  TargetRubyVersion: 4.0
+  NewCops: enable
+  SuggestExtensions: false
+  Include:
+    - "**/*.rb"
+    - "**/*.orb"
+  Exclude:
+    - ".agents/**/*"
+    - ".local/**/*"
+    - "AGENTS.md"
+    - "PLAN.md"
+    - "SPEC.md"
+    - "TODO.md"
+    - "vendor/**/*"
