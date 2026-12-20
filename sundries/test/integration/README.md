@@ -6,10 +6,11 @@ It also exports a metadata-only page with a PNG preview.
 Prepared export must not load the ordinary Cairo, RSVG2, or HexaPDF export path.
 Generated PDFs stay in the repository's ignored `.local/tmp/toji/` directory.
 
-Build the sibling Toji checkout's native preset first, then run from the Onyx root:
+Put the Toji CLI for your platform on `PATH`. From the Onyx root, check the version and run the integration test.
 
 ```sh
-direnv exec . env PATH="$PWD/../toji/.local/var/cpp/build/native:$PATH" bundle exec ./sundries/test/integration/toji.rb
+direnv exec . toji --version
+direnv exec . bundle exec ./sundries/test/integration/toji.rb
 ```
 
 The component unit tests run with `bundle exec rake sundries:test graphics:test`.
