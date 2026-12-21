@@ -5,10 +5,8 @@ weight = 3
 group = "Start"
 +++
 
-Start with [Pokey](#pokey) for basic SVG elements.
-
 <details class="example-index">
-<summary>Explore examples</summary>
+<summary><h1 class="heading-text">Examples<sup><a href="#victor" id="victor-reference" role="doc-noteref" aria-label="Source note">†</a></sup></h1></summary>
 
 | Example                     | What to inspect                                         |
 | --------------------------- | ------------------------------------------------------- |

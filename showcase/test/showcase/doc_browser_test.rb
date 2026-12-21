@@ -197,11 +197,13 @@ module Onyx
           <<~JS
             () => ({
               open: document.querySelector('.example-index').open,
-              links: Array.from(document.querySelectorAll('.example-index a'), (link) => link.hash.slice(1)),
+              title: document.querySelector('.example-index > summary h1').firstChild.textContent,
+              links: Array.from(document.querySelectorAll('.example-index table a'), (link) => link.hash.slice(1)),
               cards: Array.from(document.querySelectorAll('.showcase-flow > .tabs'), (card) => card.id)
             })
           JS
         )
+        assert_equal("Examples", state.fetch("title"))
         refute(state.fetch("open"))
         assert_equal(state.fetch("cards"), state.fetch("links"))
         cli("eval", "() => document.querySelector('.example-index > summary').focus()")

@@ -1,12 +1,11 @@
 {% extends "base.html" %} {% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 {% block toc %} {% set docs_section = get_section(path="_index.md") %} {{<nav.toc docs_section={docs_section} nav_groups={config.extra.nav_groups} current_page={page} />}} {% endblock toc %} {% block content_id %}{{ page.slug }}{% endblock content_id %} {% block
 content %}
+{% if page.slug != "examples" %}
 <h1 class="heading-text">
-  <a href="#{{ page.slug }}" class="heading-anchor">{{ page.title }}</a>{% if page.slug ==
-  "examples" %}<sup
-    ><a href="#victor" id="victor-reference" role="doc-noteref" aria-label="Source note">†</a></sup
-  >{% endif %}
+  <a href="#{{ page.slug }}" class="heading-anchor">{{ page.title }}</a>
 </h1>
+{% endif %}
 {{ page.content | safe }} {# Calculate prev/next from section pages #} {% set prev_page = false %}
 {% set next_page = false %} {% set found_current = false %} {% for doc_page in docs_section.pages %}
 {% if found_current and not next_page %} {% set_global next_page = doc_page %} {% endif %} {% if

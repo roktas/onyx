@@ -107,10 +107,6 @@
 %} {% block content_id %}showcase{% endblock content_id %} {% block content_class %}home-content{%
 endblock content_class %} {% block content %} {# Display showcase content directly on homepage #} {%
 set showcase = get_page(path="examples.md") %}
-<h2 class="heading-text home-showcase-heading">
-  <a href="#showcase" class="heading-anchor">{{ showcase.title }}</a
-  ><sup
-    ><a href="#victor" id="victor-reference" role="doc-noteref" aria-label="Source note">†</a></sup
-  >
-</h2>
-{{ showcase.content | safe }} {% endblock content %}
+{# The home page already has a heading above the examples. #}
+{{ showcase.content | replace(from="<h1 ", to="<h2 ") | replace(from="</h1>", to="</h2>") | safe }}
+{% endblock content %}
