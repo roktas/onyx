@@ -495,14 +495,16 @@ module Onyx
         cli("goto", "http://127.0.0.1:#{@browser.port}/")
 
         desktop = overlay_widths
-        assert(desktop.fetch("centered"))
+        assert_in_delta(0, desktop.fetch("offset"), 1)
+        assert_operator(desktop.fetch("gap"), :>, 0)
         assert_operator(desktop.fetch("image"), :>, 0)
         assert_operator(desktop.fetch("image"), :<=, desktop.fetch("card"))
         assert_equal(0, desktop.fetch("scroll"))
 
         cli("resize", *VIEWPORT.map(&:to_s))
         mobile = overlay_widths
-        assert(mobile.fetch("centered"))
+        assert_in_delta(0, mobile.fetch("offset"), 1)
+        assert_operator(mobile.fetch("gap"), :>, 0)
         assert_operator(mobile.fetch("image"), :<, desktop.fetch("image"))
         assert_operator(mobile.fetch("image"), :>, mobile.fetch("card"))
         assert_operator(mobile.fetch("page"), :<=, mobile.fetch("viewport"))
@@ -638,9 +640,11 @@ module Onyx
               const logo = document.querySelector('header .logo-link').getBoundingClientRect();
               const art = svg.querySelector('#overlay-artwork > svg').getBoundingClientRect();
               const title = document.querySelector('.brand-title').getBoundingClientRect();
+              const content = document.querySelector('.home-intro').getBoundingClientRect();
               card.scrollLeft = 1;
               return {
-                centered: Math.abs(art.left + art.right - document.documentElement.clientWidth) < 2 && art.bottom < title.top,
+                offset: (art.left + art.right - content.left - content.right) / 2,
+                gap: title.top - art.bottom,
                 image: Math.round(svg.getBoundingClientRect().width),
                 card: card.clientWidth,
                 page: document.documentElement.scrollWidth,
