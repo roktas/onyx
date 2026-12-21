@@ -5,38 +5,11 @@
  */
 
 .example-index > summary {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  inline-size: fit-content;
-  min-block-size: 44px;
-  padding-block-end: 1.5rem;
   color: var(--wt-color-accent);
-  cursor: pointer;
-  user-select: none;
-  list-style: none;
-}
-.example-index > summary::-webkit-details-marker {
-  display: none;
-}
-.example-index .heading-text {
-  margin: 0;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-}
-.example-index > summary::after {
-  content: "";
-  border-block: 0.28rem solid transparent;
-  border-inline-start: 0.45rem solid currentColor;
-}
-.example-index[open] > summary::after {
-  transform: rotate(90deg);
-}
-.example-index > summary:focus-visible {
-  outline-offset: 4px;
 }
 .example-index > table {
   width: 100%;
+  margin-block-start: 0;
 }
 .example-index > table th:first-child,
 .example-index > table td:first-child {
