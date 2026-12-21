@@ -8,10 +8,10 @@
   const search = document.querySelector(".search-container");
   const searchHome = search?.parentElement;
   const menuContent = menu.querySelector(".mobile-menu-content");
-  const background = document.querySelectorAll("header > :not(.mobile-menu-toggle), .skip-link, .hero, main, footer");
+  const background = document.querySelectorAll("header > :not(.mobile-menu-toggle), .skip-link, .home-intro, main, footer");
   const mobile = window.matchMedia(
     document.querySelector(".home-content")
-      ? "(max-width: 64rem), (max-width: 80rem) and (any-pointer: coarse)"
+      ? "(max-width: 68rem)"
       : "(max-width: 64rem)",
   );
 

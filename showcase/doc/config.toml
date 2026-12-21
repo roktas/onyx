@@ -11,4 +11,4 @@ dark_theme = "github-dark"
 [extra]
 site_description = "Ruby toolkit for creating, converting, and exporting SVG drawings."
 nav_groups = ["Start", "Guides", "Reference"]
-extra_menu = [{ title = "API", link = "/api/" }]
+extra_menu = [{ title = "Examples", link = "/examples/" }, { title = "DSL", link = "/dsl/" }]

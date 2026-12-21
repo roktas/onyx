@@ -444,11 +444,10 @@ module Onyx
             JS
           )
           hero_fill = theme == "light" ? "rgb(128, 0, 128)" : "rgb(229, 195, 156)"
-          hero_bg = theme == "light" ? "rgb(255, 255, 255)" : "rgb(34, 34, 34)"
           hero_ink = theme == "light" ? "rgb(36, 41, 46)" : "rgb(229, 229, 229)"
           assert_equal("block", hero.fetch("activeDisplay"), "hero #{theme}")
           assert_equal("none", hero.fetch("inactiveDisplay"), "hero #{theme}")
-          assert_equal(hero_bg, hero.fetch("background"), "hero #{theme}")
+          assert_equal("rgba(0, 0, 0, 0)", hero.fetch("background"), "hero #{theme}")
           assert_equal(hero_fill, hero.fetch("pacmanFill"), "hero #{theme}")
           assert_equal(hero_ink, hero.fetch("codeFill"), "hero #{theme}")
 
@@ -494,13 +493,15 @@ module Onyx
         cli("goto", "http://127.0.0.1:#{@browser.port}/")
 
         desktop = overlay_widths
+        assert(desktop.fetch("centered"))
         assert_operator(desktop.fetch("image"), :>, 0)
-        assert_equal(desktop.fetch("image"), desktop.fetch("card"))
+        assert_operator(desktop.fetch("image"), :<=, desktop.fetch("card"))
         assert_equal(0, desktop.fetch("scroll"))
 
         cli("resize", *VIEWPORT.map(&:to_s))
         mobile = overlay_widths
-        assert_equal(desktop.fetch("image"), mobile.fetch("image"))
+        assert(mobile.fetch("centered"))
+        assert_operator(mobile.fetch("image"), :<, desktop.fetch("image"))
         assert_operator(mobile.fetch("image"), :>, mobile.fetch("card"))
         assert_operator(mobile.fetch("page"), :<=, mobile.fetch("viewport"))
         assert_equal(1, mobile.fetch("scroll"))
@@ -633,8 +634,11 @@ module Onyx
               );
               const svg = active.shadowRoot.querySelector('svg');
               const logo = document.querySelector('header .logo-link').getBoundingClientRect();
+              const art = svg.querySelector('#overlay-artwork > svg').getBoundingClientRect();
+              const title = document.querySelector('.brand-title').getBoundingClientRect();
               card.scrollLeft = 1;
               return {
+                centered: Math.abs(art.left + art.right - document.documentElement.clientWidth) < 2 && art.bottom < title.top,
                 image: Math.round(svg.getBoundingClientRect().width),
                 card: card.clientWidth,
                 page: document.documentElement.scrollWidth,

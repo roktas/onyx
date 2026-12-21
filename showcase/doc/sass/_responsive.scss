@@ -4,76 +4,25 @@
  * -----------------------------------------------------------------------------
  */
 
-@media screen and (64rem < width <= 80rem) and (any-pointer: coarse) {
-  body:has(.home-content) {
-    --wt-home-inset: 2.5rem;
-  }
-  body:has(.home-content) header nav,
+@media screen and (64rem < width <= 68rem) {
   main:has(> .home-content) > .toc {
     display: none;
   }
-  body:has(.home-content) :is(.mobile-menu-toggle, .mobile-theme-toggle) {
+  body:has(.home-content) .mobile-menu-toggle {
     display: flex;
-  }
-  .hero {
-    padding-block: 2rem 2.5rem;
-    row-gap: 2rem;
-  }
-  .hero-header .welcome {
-    padding-block-end: 0.5rem;
-  }
-  .hero-header .welcome,
-  .hero .hero-image {
-    animation: none;
-  }
-  .hero-features {
-    row-gap: 1.5rem;
-  }
-  .feature-item h2 {
-    margin-block-start: 0;
   }
 }
 
 @media screen and (max-width: 64rem) {
   :root {
-    --wt-header-height: 50px;
     --wt-main-padding-top: 20px;
   }
   body {
     font-size: 16px;
   }
 
-  header {
-    padding: 0 20px;
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  header nav {
-    display: none;
-  }
-
   .mobile-menu-toggle {
     display: flex;
-    min-inline-size: 44px;
-    min-block-size: 44px;
-  }
-
-  .logo-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-inline-size: 44px;
-    min-block-size: 44px;
-  }
-
-  .logo-link svg {
-    inline-size: auto;
-    block-size: 32px;
-  }
-
-  .mobile-theme-toggle {
-    display: flex;
-    margin-left: 1.5rem;
   }
 
   main {
@@ -94,5 +43,16 @@
   }
   .toc {
     display: none;
+  }
+}
+
+@media (width <= 38rem) {
+  .logo-link svg {
+    block-size: 32px;
+  }
+}
+@media (width < 23rem) {
+  header nav > a.nav-item {
+    padding-inline: 0.25rem;
   }
 }

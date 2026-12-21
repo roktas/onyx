@@ -35,7 +35,8 @@
   background: none;
   border: none;
   padding: 0.5rem;
-  margin-right: auto;
+  min-inline-size: 44px;
+  min-block-size: 44px;
   cursor: pointer;
   color: var(--wt-color-text);
   transition: color 150ms;
@@ -124,6 +125,7 @@
 }
 .mobile-menu .search-container #search-input {
   box-sizing: border-box;
+  font-size: max(16px, 1rem);
   inline-size: 100%;
 }
 .mobile-menu #search-results {
@@ -174,16 +176,4 @@
 .mobile-menu-toc .nav-outline-branch > summary,
 .mobile-menu-toc .nav-outline-children a {
   font-size: 0.9rem;
-}
-
-/*
- * Specific breakdown point for Hero Grid
- */
-@media screen and (max-width: 900px) {
-  .hero-header .welcome {
-    padding-inline-end: 0;
-  }
-  .hero .hero-image {
-    display: none;
-  }
 }

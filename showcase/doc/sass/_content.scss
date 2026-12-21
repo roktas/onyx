@@ -34,31 +34,27 @@ main {
   box-shadow: none;
 }
 body:has(.home-content) {
-  --wt-home-inset: 1.25rem;
   --wt-home-columns: minmax(0, 73.75rem);
 }
-@media screen and (width > 80rem),
-  screen and (width > 64rem) and (not (any-pointer: coarse)) {
+@media screen and (width > 68rem) {
   body:has(.home-content) {
-    --wt-toc-width: clamp(10.5rem, 17vi, 15.5rem);
-    --wt-home-gap: clamp(1.25rem, 2.25vi, 3rem);
+    --wt-toc-width: clamp(10rem, 13.2vi, 13rem);
     --wt-home-columns:
       minmax(0, 1fr)
-      min(73.75rem, 100% - 2 * (var(--wt-toc-width) + var(--wt-home-gap)))
+      min(73.75rem, 100% - 2 * (var(--wt-toc-width) + var(--wt-home-inset)))
       minmax(0, 1fr);
   }
-  .hero-header,
-  .hero-features,
+  .intro,
   .content.home-content {
     grid-column: 2;
   }
   main:has(> .home-content) > .toc {
     grid-column: 1;
     justify-self: end;
-    margin-inline-end: var(--wt-home-gap);
+    margin-inline-end: var(--wt-home-inset);
   }
 }
-.hero,
+.home-intro,
 main:has(> .home-content) {
   display: grid;
   grid-template-columns: var(--wt-home-columns);
@@ -70,11 +66,8 @@ main:has(> .home-content) {
   font-size: 1.025rem;
   line-height: 1.7;
 }
-.hero-header,
 .showcase-flow {
   column-gap: 1.5rem;
-}
-.showcase-flow {
   display: grid;
   grid-template-columns: repeat(2, minmax(360px, 1fr));
   align-items: start;
@@ -153,9 +146,6 @@ main:has(> .home-content) {
 }
 .content a.button {
   color: var(--wt-color-on-accent);
-}
-.content a.button-secondary {
-  color: var(--wt-color-text);
 }
 @media (hover: hover) and (pointer: fine) {
   .content a:not(.button):not(.tabs-title-link):hover {
