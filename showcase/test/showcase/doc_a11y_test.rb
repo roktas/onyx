@@ -28,16 +28,10 @@ module Onyx
       end
 
       def test_small_soft_text_consumers_stay_checked
-        {
-          ".content .footnote-definition" => "0.85rem",
-          ".content .footnote-definition-label" => "0.7rem",
-          ".nav-outline-link" => "0.84rem"
-        }.each do |selector, font_size|
-          body = selector_body(selector, css)
+        body = selector_body(".nav-outline-link", css)
 
-          assert_includes(body, "font-size: #{font_size};", selector)
-          assert_includes(body, "color: var(--wt-color-text-soft);", selector)
-        end
+        assert_includes(body, "font-size: 0.84rem;")
+        assert_includes(body, "color: var(--wt-color-text-soft);")
       end
 
       def test_tabs_component_exposes_named_tab_semantics

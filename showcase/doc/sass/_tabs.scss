@@ -10,6 +10,7 @@
   gap: 0.6rem;
   inline-size: fit-content;
   min-block-size: 44px;
+  padding-block-end: 1.5rem;
   color: var(--wt-color-accent);
   cursor: pointer;
   user-select: none;
@@ -20,6 +21,8 @@
 }
 .example-index .heading-text {
   margin: 0;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
 }
 .example-index > summary::after {
   content: "";

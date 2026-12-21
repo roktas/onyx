@@ -197,7 +197,7 @@ module Onyx
           <<~JS
             () => ({
               open: document.querySelector('.example-index').open,
-              title: document.querySelector('.example-index > summary h1').firstChild.textContent,
+              title: document.querySelector('.example-index > summary h1').textContent,
               links: Array.from(document.querySelectorAll('.example-index table a'), (link) => link.hash.slice(1)),
               cards: Array.from(document.querySelectorAll('.showcase-flow > .tabs'), (card) => card.id)
             })

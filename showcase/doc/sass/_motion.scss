@@ -69,11 +69,11 @@ input:focus-visible {
   outline-offset: -1px;
 }
 /* Content links - animated underline */
-.content a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):not([role="doc-noteref"]) {
+.content a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link) {
   position: relative;
 }
 .content
-  a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):not([role="doc-noteref"])::after {
+  a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link)::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -85,17 +85,17 @@ input:focus-visible {
 }
 @media (prefers-reduced-motion: no-preference) {
   .content
-    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):not([role="doc-noteref"])::after {
+    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link)::after {
     transition: transform 200ms ease-out;
   }
 }
 @media (hover: hover) and (pointer: fine) {
   .content
-    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):not([role="doc-noteref"]):hover::after {
+    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):hover::after {
     transform: scaleX(1);
   }
   .content
-    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):not([role="doc-noteref"]):hover {
+    a:not(.button):not(.heading-anchor):not(.zola-anchor):not(.tabs-title-link):hover {
     text-decoration: none;
   }
 }

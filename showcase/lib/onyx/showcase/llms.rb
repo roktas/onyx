@@ -175,8 +175,7 @@ module Onyx
 
       def strip_markup(text)
         text
-          .gsub(%r{<svg\b[^>]*>.*?</svg>|<sup\b[^>]*>.*?</sup>|<summary>.*?</summary>}m, "")
-          .gsub(%r{\s*<a\b[^>]*role="doc-backlink"[^>]*>.*?</a>}, "")
+          .gsub(%r{<svg\b[^>]*>.*?</svg>|<summary>.*?</summary>}m, "")
           .gsub(%r{</?(?:details|div|p)\b[^>]*>}, "")
           .gsub(%r{<code>([^<]+)</code>}, "`\\1`")
           .gsub(%r{<a\s+href="([^"]+)"[^>]*>([^<]+)</a>}, "[\\2](\\1)")
